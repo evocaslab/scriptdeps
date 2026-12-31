@@ -1,0 +1,21 @@
+# needs.yaml: what scriptdeps needs, by context (run, develop, test, ci, release). Never a secret value.
+version: 1
+toolset: 2026.12.1
+needs:
+  - {kind: tool, name: git, contexts: [develop, ci, release], level: required,
+     why: "clones, commits and tags", check: command, fix: install git}
+  - {kind: tool, name: uv, contexts: [run, develop, test, ci, release], level: required,
+     why: "installs Python, runs the command and the tests, builds the package", check: command,
+     fix: "install uv (https://docs.astral.sh/uv/getting-started/installation/)"}
+  - {kind: tool, name: just, min: "1.40", contexts: [develop], level: required, why: every command is a recipe,
+     check: command, fix: "install just (https://just.systems)"}
+  - {kind: tool, name: prek, contexts: [develop], level: required, why: runs the gate hooks (.pre-commit-config.yaml),
+     check: command, fix: "uv tool install prek"}
+  - {kind: tool, name: evocaslab-dossier, version: 0.10.0, pinned_by: .pre-commit-config.yaml, contexts: [develop, ci],
+     level: required, why: checks the dossier files (dossier.yaml), check: none, fix: run through the prek hook}
+  - {kind: tool, name: cargo, contexts: [develop, ci], level: optional, fallback: the hook install fetches Rust itself,
+     why: "installing the dossier hook compiles its Rust binary", check: command, fix: "install Rust with rustup"}
+  - {kind: tool, name: node, contexts: [develop], level: optional, fallback: skip the markdownlint hook locally,
+     why: the markdownlint hook runs on Node, check: command, fix: install Node}
+  - {kind: network, hosts: [pypi.org, files.pythonhosted.org, github.com], contexts: [develop, test, release],
+     level: required, why: the hook repos are fetched on first use; later runs work offline, check: none}

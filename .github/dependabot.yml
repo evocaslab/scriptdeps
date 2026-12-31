@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      # Our own packages skip the cooldown: a release is adopted the same day.
+      exclude:
+        - "https://github.com/evocaslab/dossier"
+    # dossier's `archive/superseded/*` tags read as a newer release to Dependabot; real releases are 0.x.
+    ignore:
+      - dependency-name: https://github.com/evocaslab/dossier
+        versions: [">= 1.0.0"]
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

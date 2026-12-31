@@ -1,0 +1,23 @@
+# The repo dossier: which documents explain this repo. Checked by `dossier check`.
+# Each part: `present` with its paths, or `exempt` with a reason. Keep it true.
+schema: 1
+kind: library
+parts:
+  identity:
+    present: [brand/brand.yaml, docs/brand.md]
+  purpose:
+    present: [README.md]
+  reasoning:
+    present: [WHY.md]
+  design:
+    present: [ARCHITECTURE.md]
+  contract:
+    present: [CHANGELOG.md]
+  trust:
+    present: [LICENSE, SECURITY.md]
+  help:
+    exempt: the README and the command's --help are the help; community files come from the owner's .github repo
+  agents:
+    present: [AGENTS.md]
+boundaries: # the graph code never imports the command line (tests/test_boundaries.py)
+  cmd: [uv, run, --locked, pytest, -q, tests/test_boundaries.py]

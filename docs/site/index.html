@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <link rel="canonical" href="https://docs.evocaslab.com/scriptdeps/">
+  <title>scriptdeps: which tests a script change affects</title>
+  <meta name="description" content="Which test hooks a change to a repo's Python scripts affects.">
+  <style>
+    :root { color-scheme: light dark; --paper: #F5F8F6; --ink: #13201B; --primary: #0A6B4A; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #0F1714; --ink: #E6EFEB; --primary: #4FD1A5; } }
+    body { background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif;
+           max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+    a { color: var(--primary); }
+    pre { overflow-x: auto; padding: 0.75rem; border: 1px solid; border-radius: 0.5rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>scriptdeps</h1>
+  <p>For repos full of Python scripts with one test hook each: it reads their imports and loads and tells which test
+    hooks a change affects, and where a hand-written <code>files:</code> regex disagrees.</p>
+  <h2>In plain words</h2>
+  <p>Think of a phone tree for a school. <code>scriptdeps</code> rebuilds the call list from who is actually in the
+    class and shows the names the written list forgot.</p>
+  <h2>Install</h2>
+  <pre><code>uv tool install git+https://github.com/evocaslab/scriptdeps</code></pre>
+  <h2>First run</h2>
+  <pre><code>scriptdeps report --only-differences</code></pre>
+  <p><a href="https://github.com/evocaslab/scriptdeps">Source, documentation and releases</a></p>
+</main>
+</body>
+</html>

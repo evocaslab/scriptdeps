@@ -1,0 +1,54 @@
+# Hooks at the pins of HQ practices/tool-pins-and-toolsets.md (rev by full SHA, version in the comment).
+# `prek install` sets up pre-commit and commit-msg hooks.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+    -   id: check-merge-conflict
+    -   id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+    -   id: end-of-file-fixer
+    -   id: check-yaml
+    -   id: check-toml
+    -   id: check-json
+    -   id: check-added-large-files
+        args: [--maxkb=1024]
+    -   id: check-executables-have-shebangs
+    -   id: check-shebang-scripts-are-executable
+
+-   repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+    -   id: ruff-check
+        args: [--fix]
+    -   id: ruff-format
+
+-   repo: local
+    hooks:
+    -   id: basedpyright
+        name: basedpyright
+        entry: uv run --locked basedpyright
+        language: system
+        types: [python]
+        pass_filenames: false
+    -   id: pytest
+        name: pytest
+        entry: uv run --locked pytest -q
+        language: system
+        files: ^(src/|tests/|pyproject\.toml|uv\.lock)
+        pass_filenames: false
+
+-   repo: https://github.com/igorshubovych/markdownlint-cli
+    # Structural checks only (rules in .markdownlint.yaml). Needs Node.js on PATH.
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
+    hooks:
+    -   id: markdownlint
+
+-   repo: https://github.com/evocaslab/dossier
+    rev: 1e760f1c8ee5cbb83e2d43258864e3ece9cb40d1  # frozen: v0.10.0
+    # Every check; the hook skips `boundaries` (tests/test_boundaries.py runs in the pytest hook).
+    hooks:
+    -   id: dossier

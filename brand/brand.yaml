@@ -1,0 +1,42 @@
+# Brand source of truth for scriptdeps, a command-line tool of EvoCASLab. It carries the EvoCASLab umbrella colours.
+# Prose and rules: ../docs/brand.md.
+schema: 1
+profile: cli
+
+languages:
+  - {code: en, label: Eng, name: English}
+default_language: en
+
+# A light kit: brandforge draws the mark, the wordmark, the favicon and the README header from this file.
+mark: {letters: SD}
+
+name:
+  en: scriptdeps
+tagline:
+  en: "Which tests a script change affects."
+mission:
+  en: Shows which tests a script change really affects, so hand-written patterns stop skipping them.
+vision:
+  en: No change runs too few tests because nobody updated a pattern.
+
+roles:
+  paper:      {light: "#F5F8F6", dark: "#0F1714", meaning: {en: Page background}}
+  ink:        {light: "#13201B", dark: "#E6EFEB", meaning: {en: Body text}}
+  primary:    {light: "#0A6B4A", dark: "#4FD1A5", meaning: {en: "The one accent: links"}}
+
+pairs:
+  - {fg: ink, bg: paper, kind: text, level: aaa, use: Body text on the page}
+  - {fg: primary, bg: paper, kind: text, level: aa, use: Link on the page}
+
+fonts:
+  body:
+    family: system-ui
+    fallback: [Segoe UI, Roboto, Noto Sans, sans-serif]
+    note: The docs page renders in the platform font.
+
+legal:
+  owner: EvoCASLab
+  artwork_license: LicenseRef-Brand
+  license_file: legal/LicenseRef-Brand.txt
+  trademark:
+    en: '"scriptdeps" and its logo are marks of EvoCASLab. Permitted uses are listed in TRADEMARKS.md.'
