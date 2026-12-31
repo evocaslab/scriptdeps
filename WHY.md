@@ -21,7 +21,8 @@ Checked on 2026-12-31.
 | [Pants](https://github.com/pantsbuild/pants) | Dependency inference, caching and running only what changed | A whole team can adopt a build system |
 | [Bazel](https://bazel.build/) | Exact targets over many languages | You already declare targets for everything |
 | [grimp](https://github.com/python-grimp/grimp) | A fast import graph of a package, as a library | You want to ask questions about one package in Python code |
-| Every test on every change | Nothing is missed | The time does not hurt |
+
+Running every test on every change needs no tool and misses nothing; do that while the time does not hurt.
 
 Two parts are why this tool exists: it follows scripts that are not in a package, and it compares the graph with the
 `files:` patterns of a pre-commit or prek config and names each difference.
