@@ -90,3 +90,35 @@ def test_another_folder_than_scripts(tmp_path: Path) -> None:
     config = {"repos": [{"hooks": [hook("a-tests", "tools/test_a.py", r"^tools/")]}]}
     [result] = compare_hooks(build_graph(tmp_path, "tools"), config, "tools")
     assert result.reached == {"tools/a.py", "tools/test_a.py"}
+
+
+@pytest.mark.parametrize("folder", ["tools/", "tools//", "./tools/"])
+def test_folder_with_trailing_slash_matches_hooks(tmp_path: Path, folder: str) -> None:
+    (tmp_path / "tools").mkdir()
+    _ = (tmp_path / "tools" / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "tools" / "test_a.py").write_text("import a\n", encoding="utf-8")
+    config = {"repos": [{"hooks": [hook("a-tests", "tools/test_a.py", r"^tools/")]}]}
+    [result] = compare_hooks(build_graph(tmp_path, folder), config, folder)
+    assert result.hook == "a-tests"
+    assert result.reached == {"tools/a.py", "tools/test_a.py"}
+
+
+def test_dot_folder_matches_root_level_hooks(tmp_path: Path) -> None:
+    _ = (tmp_path / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "test_a.py").write_text("import a\n", encoding="utf-8")
+    config = {"repos": [{"hooks": [hook("a-tests", "pytest test_a.py", r"\.py$")]}]}
+    [result] = compare_hooks(build_graph(tmp_path, "."), config, ".")
+    assert result.hook == "a-tests"
+    assert result.reached == {"a.py", "test_a.py"}
+
+
+def test_test_in_subdir_reaches_repo_relative_script_path(tmp_path: Path) -> None:
+    (tmp_path / "scripts" / "tests").mkdir(parents=True)
+    _ = (tmp_path / "scripts" / "report.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "scripts" / "tests" / "helper.py").write_text("Y = 2\n", encoding="utf-8")
+    body = (
+        "import subprocess\nsubprocess.run(['python', 'scripts/report.py'])\nsubprocess.run(['python', 'helper.py'])\n"
+    )
+    _ = (tmp_path / "scripts" / "tests" / "test_report.py").write_text(body, encoding="utf-8")
+    graph = build_graph(tmp_path)
+    assert graph.closure(["scripts/tests/test_report.py"]) >= {"scripts/report.py", "scripts/tests/helper.py"}

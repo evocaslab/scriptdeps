@@ -37,7 +37,8 @@ class HookResult:
 
 def compare_hooks(graph: Graph, config: Mapping[str, Any], folder: str = "scripts") -> list[HookResult]:
     """Return one result per hook that runs a Python test below the folder."""
-    entry_file = re.compile(rf"{re.escape(folder)}/[^\s'\";]+\.py")
+    prefix = Path(folder).as_posix()
+    entry_file = re.compile(r"[^\s'\";]+\.py" if prefix == "." else rf"{re.escape(prefix)}/[^\s'\";]+\.py")
     results = []
     everywhere = re.compile(config.get("exclude") or r"(?!)")
     for hook in (h for repo in config.get("repos", []) for h in repo.get("hooks", [])):

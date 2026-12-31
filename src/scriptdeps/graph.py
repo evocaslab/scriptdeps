@@ -192,8 +192,13 @@ class Resolver:
         return found
 
     def scripts(self, values: list[str], dirs: list[str]) -> list[str]:
-        """Return the nodes named by .py paths or sibling file names."""
-        return [n for v in values if v.endswith(".py") and (n := self.relative(_under(dirs[0], v)))]
+        """Return the nodes named by .py paths (absolute, sibling, or repo-relative)."""
+        root = str(self.root)
+        return [
+            n
+            for v in values
+            if v.endswith(".py") and (n := self.relative(_under(dirs[0], v)) or self.relative(_under(root, v)))
+        ]
 
     def globbed(self, call: ast.Call, paths: Evaluator) -> list[str]:
         """Return what `folder.glob("test_part_*.py")` collects."""
