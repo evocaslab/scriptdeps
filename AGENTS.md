@@ -13,3 +13,11 @@ what is specific to scriptdeps (library); HQ's `practices/` hold the general rul
 - The command stays a Python program, not Rust: it reads Python with the standard library's own parser.
 - A change of behaviour bumps the version in `pyproject.toml` and `src/scriptdeps/__init__.py` and gets a
   `CHANGELOG.md` line: consumers pin a commit.
+
+## Tasks live in HQ
+
+This repo keeps no `docs/backlog/B-*.md` files: its tasks live in HQ's backlog (`backlog_repo.source = hub`,
+exported at `1425b312ab134579b62078a2655be71c25e0c1e4`). Pick, claim, note, file and close them with the `hq` MCP (`backlog_next`,
+`backlog_file`, `backlog_done`) or `hq backlog`; the `no-backlog-files` hook refuses an item file. The old
+text of an item: `git show 1425b312ab134579b62078a2655be71c25e0c1e4:docs/backlog/<id>.md`. Practice: `tasks-in-hq` in HQ's
+`practices/` (no link: HQ is private and this file may be public).
