@@ -18,3 +18,14 @@ def test_affected_names_the_hook_the_regex_misses(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["affected", "scripts/a.py", "--root", str(tmp_path), "--json"])
     assert result.exit_code == 0
     assert json.loads(result.stdout)["files"] == {"scripts/a.py": {"graph": ["a-tests"], "regex": []}}
+
+
+def test_report_with_trailing_slash_in_folder(tmp_path: Path) -> None:
+    (tmp_path / "tools").mkdir()
+    _ = (tmp_path / "tools" / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "tools" / "test_a.py").write_text("import a\n", encoding="utf-8")
+    config = "repos:\n- hooks:\n  - {id: a-tests, entry: tools/test_a.py, files: '^tools/'}\n"
+    _ = (tmp_path / ".pre-commit-config.yaml").write_text(config, encoding="utf-8")
+    result = CliRunner().invoke(app, ["report", "--root", str(tmp_path), "--folder", "tools/"])
+    assert result.exit_code == 0
+    assert "1 test hooks, 0 differ" in result.stdout
