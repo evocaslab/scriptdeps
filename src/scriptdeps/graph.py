@@ -132,7 +132,7 @@ class Resolver:
         name = os.path.relpath(os.path.normpath(path), self.root)
         return name if name in self.files else None
 
-    def module(self, parts: list[str], dirs: list[str]) -> list[str]:
+    def module(self, parts: list[str], dirs: list[str], *, fallback: bool = True) -> list[str]:
         """Return the files that importing `parts` from the search folders loads (packages included)."""
         for folder in dirs:
             found: list[str] = []
@@ -150,8 +150,10 @@ class Resolver:
             else:
                 if found:
                     return found
+        if not fallback or len(parts) != 1 or parts[0] in sys.stdlib_module_names:
+            return []
         # a folder an importer put on sys.path: take the only local module of that name
-        only = self.stems.get(parts[0], []) if len(parts) == 1 and parts[0] not in sys.stdlib_module_names else []
+        only = self.stems.get(parts[0], [])
         return only if len(only) == 1 else []
 
     def is_dir(self, path: str) -> bool:
@@ -245,10 +247,12 @@ class Resolver:
         base = node.module.split(".") if node.module else []
         if node.level:
             dirs = [str(Path(dirs[0], *[".."] * (node.level - 1)))]
-        found = self.module(base, dirs) if base else []
-        return found + [
-            f for alias in node.names for f in self.module([*base, alias.name], dirs) if base or node.level
-        ]
+        fallback = not node.level
+        found = list(self.module(base, dirs, fallback=fallback)) if base else []
+        if base or node.level:
+            for alias in node.names:
+                found.extend(self.module([*base, alias.name], dirs, fallback=fallback))
+        return found
 
 
 def _callee(call: ast.Call) -> str:
