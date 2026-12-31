@@ -3,29 +3,44 @@
   "version": "0.4.0",
   "files": [
     {
+      "path": "generated/REUSE.snippet.toml",
+      "bytes": 544,
+      "sha256": "816ce9c6f54388bf150fb84d8ed8c03f28154cf95acc1f52c19ea0c7cb828d37"
+    },
+    {
       "path": "generated/banner-dark.svg",
-      "bytes": 20490,
-      "sha256": "fedf3fd1b7bdf937c921b34090999bb3c7bfeeb2bcd1038466bf768f11f6064f"
+      "bytes": 19763,
+      "sha256": "1b60a458f5cca5e112c6d44e031e99aaff92fb1d92bc4af06e7398c79406018a"
     },
     {
       "path": "generated/banner.svg",
-      "bytes": 20490,
-      "sha256": "8ddcc56819795b49ef15a431a3a9cd168a3d15f580c44b0a22df24be75be4720"
+      "bytes": 19763,
+      "sha256": "781263291c3ad6dbde225ca20ec2907b50650095ce7e6ae28965845dec85dfdc"
+    },
+    {
+      "path": "generated/extension/extension-icons.json",
+      "bytes": 270,
+      "sha256": "88b67becabd32d11aa5a1c71ffb7ccc6004a01589c80bdce9b38bc9023d099eb"
     },
     {
       "path": "generated/favicon.svg",
-      "bytes": 1110,
-      "sha256": "8850a7661d9e7efc462045fdad75022257f211b016bf7b675fa2195e95e6d4a2"
+      "bytes": 654,
+      "sha256": "14b46559f16234569f2d4928ff87872620d6d838a2ab22daf588df5fc546b62f"
+    },
+    {
+      "path": "generated/lockup-dark.svg",
+      "bytes": 5284,
+      "sha256": "0235babb8d1e2ff40a35e8352d0297ab2c338be184f6a55a673269f707bdfd5d"
     },
     {
       "path": "generated/mark-dark.svg",
-      "bytes": 1229,
-      "sha256": "699a8dbb6d7cea65be0c15bec2d4dbce7d24d039f555627d0b2ac1586a7e8834"
+      "bytes": 502,
+      "sha256": "b562a32f79f2ea3dc0f354cf94776467e72260830df54715511d5ca000978013"
     },
     {
-      "path": "generated/mark.svg",
-      "bytes": 1229,
-      "sha256": "4db3d8490290fbd8d54072869adf2be02238d3723880e70d8aa88e14e11a1c4c"
+      "path": "generated/mark-mono.svg",
+      "bytes": 532,
+      "sha256": "020020eff333bba24d1e0598d8a38b13a88239c0463d3a7ecb96d871d6818e45"
     },
     {
       "path": "generated/readme-header.md",
@@ -34,38 +49,28 @@
     },
     {
       "path": "generated/small-mark-dark.svg",
-      "bytes": 994,
-      "sha256": "ad57e838edae4feeacd0e1e20887bcac598393660306bed6e719bab2757a8333"
+      "bytes": 502,
+      "sha256": "b562a32f79f2ea3dc0f354cf94776467e72260830df54715511d5ca000978013"
     },
     {
-      "path": "generated/small-mark.svg",
-      "bytes": 994,
-      "sha256": "ebd7e7717a739ba498a762c379fb55608b0ce26c6661710450223ce3846150a5"
+      "path": "generated/small-mark-mono.svg",
+      "bytes": 532,
+      "sha256": "020020eff333bba24d1e0598d8a38b13a88239c0463d3a7ecb96d871d6818e45"
     },
     {
       "path": "generated/terminal.json",
-      "bytes": 3595,
-      "sha256": "2b912ad0d403f4c6556ba40044e9e8d0f56e2f9346332b7f44987fdbe2b0661e"
+      "bytes": 4639,
+      "sha256": "e3bbcd721953e8d8ca74f2fb1e12557c168538eca731ec73d861bc1b27adfa40"
     },
     {
       "path": "generated/tokens.css",
-      "bytes": 739,
-      "sha256": "03a2ec7662dd347ff6cbec8c78a5a602ba7a2f91a85c797ecb5d64efeb8fd51b"
+      "bytes": 865,
+      "sha256": "b1e5e99ca7a54df044640826c4bb35923e66e34ff5081434429b623afb35b96c"
     },
     {
       "path": "generated/tokens.json",
-      "bytes": 2143,
-      "sha256": "e09f6a90c38eaf13f861fb997d56e140f7fabff56d040b1a2f6a547b623f4fa3"
-    },
-    {
-      "path": "generated/wordmark-dark.svg",
-      "bytes": 6046,
-      "sha256": "88ac483507d1e9dac16c83692e4ee46587c0e1e5198d059778009c26ac7637f7"
-    },
-    {
-      "path": "generated/wordmark.svg",
-      "bytes": 6046,
-      "sha256": "efd21915c005311090ee7d34c0dfb20dc11e635aa2dc83b375e4a8e95ef89d04"
+      "bytes": 2744,
+      "sha256": "228ce2632dce5c0ba621aafcc768364b3413f47105b5d73b3f4db4e111f66972"
     }
   ],
   "rasters": [
@@ -108,6 +113,106 @@
       "path": "generated/png/avatar-1024.png",
       "width": 1024,
       "height": 1024
+    },
+    {
+      "path": "generated/extension/icon-16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/icon-32.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "generated/extension/icon-48.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "generated/extension/icon-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "generated/extension/action-16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/action-24.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "generated/extension/action-32.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "generated/extension/action-off-16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/action-off-24.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "generated/extension/action-off-32.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "generated/extension/wxt/icon/16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/wxt/icon/32.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "generated/extension/wxt/icon/48.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "generated/extension/wxt/icon/128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-24.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-32.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-off-16.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-off-24.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "generated/extension/wxt/icon/action-off-32.png",
+      "width": 32,
+      "height": 32
     },
     {
       "path": "generated/png/social-1200x630.png",

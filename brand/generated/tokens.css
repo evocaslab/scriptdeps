@@ -4,6 +4,7 @@
   --color-paper: #F5F8F6;
   --color-ink: #13201B;
   --color-primary: #0A6B4A;
+  --color-on-primary: #FFFFFF;
   --font-body: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
 
@@ -13,6 +14,7 @@
     --color-paper: #0F1714;
     --color-ink: #E6EFEB;
     --color-primary: #4FD1A5;
+    --color-on-primary: #0F1714;
   }
 }
 
@@ -21,6 +23,7 @@
   --color-paper: #0F1714;
   --color-ink: #E6EFEB;
   --color-primary: #4FD1A5;
+  --color-on-primary: #0F1714;
 }
 
 :root[data-theme="light"] {
@@ -28,4 +31,5 @@
   --color-paper: #F5F8F6;
   --color-ink: #13201B;
   --color-primary: #0A6B4A;
+  --color-on-primary: #FFFFFF;
 }
