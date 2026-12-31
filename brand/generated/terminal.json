@@ -159,6 +159,54 @@
           "light": 1.91
         }
       }
+    },
+    "on-primary": {
+      "light": {
+        "truecolor": {
+          "hex": "#FFFFFF",
+          "fg": "38;2;255;255;255",
+          "bg": "48;2;255;255;255"
+        },
+        "xterm256": {
+          "index": 231,
+          "hex": "#FFFFFF",
+          "fg": "38;5;231",
+          "bg": "48;5;231"
+        },
+        "ansi16": {
+          "index": 15,
+          "name": "bright-white",
+          "hex": "#FFFFFF",
+          "fg": "97"
+        },
+        "contrast": {
+          "dark": 16.67,
+          "light": 1.0
+        }
+      },
+      "dark": {
+        "truecolor": {
+          "hex": "#0F1714",
+          "fg": "38;2;15;23;20",
+          "bg": "48;2;15;23;20"
+        },
+        "xterm256": {
+          "index": 233,
+          "hex": "#121212",
+          "fg": "38;5;233",
+          "bg": "48;5;233"
+        },
+        "ansi16": {
+          "index": 0,
+          "name": "black",
+          "hex": "#000000",
+          "fg": "30"
+        },
+        "contrast": {
+          "dark": 1.09,
+          "light": 18.21
+        }
+      }
     }
   }
 }

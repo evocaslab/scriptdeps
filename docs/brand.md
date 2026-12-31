@@ -2,8 +2,8 @@
 
 scriptdeps is a command-line tool of EvoCASLab, written as the plain lower-case word **scriptdeps** (registry package
 name `evocaslab-scriptdeps`). Colours, name and tagline live in [`brand/brand.yaml`](../brand/brand.yaml); no other
-file defines them. The logo is a letter mark that brandforge draws from
-the same file; the files are in [`brand/generated/`](../brand/generated/manifest.json).
+file defines them. The mark is a file with threads to three tests, drawn
+in [`brand/masters/`](../brand/masters/); brandforge builds the rest from it. The files are in [`brand/generated/`](../brand/generated/manifest.json).
 
 ## Audience
 
