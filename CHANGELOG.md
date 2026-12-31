@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Keep relative imports within their package instead of falling back to an unrelated module of the same name.
+
 ## 0.1.1
 
 - Normalize trailing slashes and `./` in `--folder` when matching hook entries.

@@ -122,3 +122,22 @@ def test_test_in_subdir_reaches_repo_relative_script_path(tmp_path: Path) -> Non
     _ = (tmp_path / "scripts" / "tests" / "test_report.py").write_text(body, encoding="utf-8")
     graph = build_graph(tmp_path)
     assert graph.closure(["scripts/tests/test_report.py"]) >= {"scripts/report.py", "scripts/tests/helper.py"}
+
+
+def test_relative_import_stays_in_its_package(tmp_path: Path) -> None:
+    pkg = tmp_path / "scripts" / "pkg"
+    sub = pkg / "sub"
+    other = tmp_path / "scripts" / "other"
+    sub.mkdir(parents=True)
+    other.mkdir(parents=True)
+    _ = (pkg / "__init__.py").write_text("helper = 1\n", encoding="utf-8")
+    _ = (pkg / "sibling.py").write_text("Y = 2\n", encoding="utf-8")
+    _ = (other / "helper.py").write_text("Z = 3\n", encoding="utf-8")
+    _ = (pkg / "test_a.py").write_text("from . import helper, sibling\nfrom .helper import X\n", encoding="utf-8")
+    _ = (sub / "__init__.py").write_text("", encoding="utf-8")
+    _ = (sub / "test_b.py").write_text("from .. import helper, sibling\n", encoding="utf-8")
+    _ = (pkg / "test_abs.py").write_text("from helper import Z\n", encoding="utf-8")
+    graph = build_graph(tmp_path)
+    assert graph.closure(["scripts/pkg/test_a.py"]) == {"scripts/pkg/test_a.py", "scripts/pkg/sibling.py"}
+    assert graph.closure(["scripts/pkg/sub/test_b.py"]) == {"scripts/pkg/sub/test_b.py", "scripts/pkg/sibling.py"}
+    assert graph.closure(["scripts/pkg/test_abs.py"]) == {"scripts/pkg/test_abs.py", "scripts/other/helper.py"}

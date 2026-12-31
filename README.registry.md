@@ -2,8 +2,8 @@
 # scriptdeps
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evocaslab/scriptdeps/v0.1.1/brand/generated/banner-dark.svg">
-  <img alt="scriptdeps" src="https://raw.githubusercontent.com/evocaslab/scriptdeps/v0.1.1/brand/generated/banner.svg" width="506">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evocaslab/scriptdeps/v0.1.2/brand/generated/banner-dark.svg">
+  <img alt="scriptdeps" src="https://raw.githubusercontent.com/evocaslab/scriptdeps/v0.1.2/brand/generated/banner.svg" width="506">
 </picture>
 
 For repos full of Python scripts with one test hook each: it reads their imports and loads and tells which test hooks a
@@ -58,28 +58,28 @@ print(sorted(graph.closure(["scripts/test_report.py"])))
 
 ## Use with AI agents
 
-[`skills/scriptdeps/SKILL.md`](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/skills/scriptdeps/SKILL.md) is the
+[`skills/scriptdeps/SKILL.md`](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/skills/scriptdeps/SKILL.md) is the
 agent skill; `evocaslab-scriptdeps agent-help` prints the commands. `evocaslab-scriptdeps` and `scriptdeps` are the
 same command.
 
 ## Docs map
 
-- [ARCHITECTURE.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/ARCHITECTURE.md): the parts and the flow
-- [WHY.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/WHY.md): why not the other ways
-- [User stories](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/docs/user-stories.md)
-- [Brand book](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/docs/brand.md): name, voice and logo
-- [CHANGELOG.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/CHANGELOG.md),
-  [SECURITY.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/SECURITY.md),
-  [CONTRIBUTING.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/CONTRIBUTING.md),
-  [AGENTS.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/AGENTS.md)
+- [ARCHITECTURE.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/ARCHITECTURE.md): the parts and the flow
+- [WHY.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/WHY.md): why not the other ways
+- [User stories](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/docs/user-stories.md)
+- [Brand book](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/docs/brand.md): name, voice and logo
+- [CHANGELOG.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/CHANGELOG.md),
+  [SECURITY.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/SECURITY.md),
+  [CONTRIBUTING.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/CONTRIBUTING.md),
+  [AGENTS.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/AGENTS.md)
 
 ## How this is built
 
 Most of this code and documentation is written by AI coding agents (Claude Code and others) under the maintainer's
 direction. Changes pass the repository's automated checks before they land: tests, lints and a type check. Not every
 line is reviewed by a person. The working rules are in
-[AGENTS.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/AGENTS.md).
+[AGENTS.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/AGENTS.md).
 
 ## License
 
-`MIT OR Apache-2.0`, see [LICENSE](https://github.com/evocaslab/scriptdeps/blob/v0.1.1/LICENSE).
+`MIT OR Apache-2.0`, see [LICENSE](https://github.com/evocaslab/scriptdeps/blob/v0.1.2/LICENSE).
