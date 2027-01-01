@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Normalize paths passed to `affected` (such as `./scripts/a.py` or `scripts//a.py`) before matching graph and regex sets.
+- Report a `ConfigError` (exit code 1) when `.pre-commit-config.yaml` has a null or non-list `repos` or `hooks` entry, or a non-mapping repo entry.
+
 ## 0.1.4
 
 - A missing, empty or invalid `.pre-commit-config.yaml` gives a message and exit code 1 instead of a traceback.

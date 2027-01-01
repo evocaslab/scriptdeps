@@ -82,6 +82,21 @@ def render_report(results: list[HookResult], *, only_differences: bool = False) 
     return "\n".join(lines) + "\n"
 
 
+def _check_config(config: Mapping[str, Any], path: Path) -> None:
+    repos = config.get("repos", [])
+    if not isinstance(repos, list):
+        msg = f"{path}: 'repos' is not a list"
+        raise ConfigError(msg)
+    for repo in repos:
+        if not isinstance(repo, dict):
+            msg = f"{path}: a repo entry is not a mapping"
+            raise ConfigError(msg)
+        hooks = repo.get("hooks", [])
+        if not isinstance(hooks, list):
+            msg = f"{path}: 'hooks' is not a list"
+            raise ConfigError(msg)
+
+
 def load(root: Path, folder: str = "scripts") -> list[HookResult]:
     """Build the graph of root and compare it with its hook config."""
     path = root / CONFIG
@@ -96,4 +111,5 @@ def load(root: Path, folder: str = "scripts") -> list[HookResult]:
     if not isinstance(config, dict):
         msg = f"{path} is empty or not a mapping"
         raise ConfigError(msg)
+    _check_config(config, path)
     return compare_hooks(build_graph(root, folder), config, folder)
