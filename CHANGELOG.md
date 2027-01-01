@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Count a script that a test names with an f-string path.
+- Keep hooks whose entry names a test as `./test_x.py` with `--folder .`.
+
 ## 0.1.2
 
 - Keep relative imports within their package instead of falling back to an unrelated module of the same name.

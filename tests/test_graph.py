@@ -112,6 +112,27 @@ def test_dot_folder_matches_root_level_hooks(tmp_path: Path) -> None:
     assert result.reached == {"a.py", "test_a.py"}
 
 
+@pytest.mark.parametrize("entry", ["pytest ./test_a.py", "pytest ././test_a.py"])
+def test_dot_folder_matches_dot_slash_entry(tmp_path: Path, entry: str) -> None:
+    _ = (tmp_path / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "test_a.py").write_text("import a\n", encoding="utf-8")
+    config = {"repos": [{"hooks": [hook("a-tests", entry, r"\.py$")]}]}
+    [result] = compare_hooks(build_graph(tmp_path, "."), config, ".")
+    assert result.tests == ["test_a.py"]
+    assert result.reached == {"a.py", "test_a.py"}
+
+
+def test_f_string_path_in_a_test_is_an_edge(tmp_path: Path) -> None:
+    (tmp_path / "scripts").mkdir()
+    _ = (tmp_path / "scripts" / "tool.py").write_text("X = 1\n", encoding="utf-8")
+    body = (
+        "import subprocess\nfrom pathlib import Path\nHERE = Path(__file__).parent\n"
+        "subprocess.run(['python', f'{HERE}/tool.py'])\n"
+    )
+    _ = (tmp_path / "scripts" / "test_tool.py").write_text(body, encoding="utf-8")
+    assert "scripts/tool.py" in build_graph(tmp_path).closure(["scripts/test_tool.py"])
+
+
 def test_test_in_subdir_reaches_repo_relative_script_path(tmp_path: Path) -> None:
     (tmp_path / "scripts" / "tests").mkdir(parents=True)
     _ = (tmp_path / "scripts" / "report.py").write_text("X = 1\n", encoding="utf-8")

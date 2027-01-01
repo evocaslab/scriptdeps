@@ -43,7 +43,8 @@ def compare_hooks(graph: Graph, config: Mapping[str, Any], folder: str = "script
     everywhere = re.compile(config.get("exclude") or r"(?!)")
     for hook in (h for repo in config.get("repos", []) for h in repo.get("hooks", [])):
         command = " ".join([str(hook.get("entry", "")), *map(str, hook.get("args") or [])])
-        named = {t for t in entry_file.findall(command) if t in graph.edges}
+        # as_posix drops a leading `./`, which the graph's keys do not have
+        named = {t for t in (Path(m).as_posix() for m in entry_file.findall(command)) if t in graph.edges}
         tests = sorted(t for t in named if Path(t).name.startswith("test_"))
         if not tests:
             continue

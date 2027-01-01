@@ -13,4 +13,4 @@ __all__ = [
     "load",
     "render_report",
 ]
-__version__ = "0.1.2"
+__version__ = "0.1.3"
