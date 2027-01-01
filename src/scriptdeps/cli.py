@@ -93,8 +93,8 @@ def affected(
     results = _load(root, folder)
     answer = {
         name: {
-            "graph": [r.hook for r in results if name in r.reached],
-            "regex": [r.hook for r in results if name in r.selected],
+            "graph": [r.hook for r in results if Path(name).as_posix() in r.reached],
+            "regex": [r.hook for r in results if Path(name).as_posix() in r.selected],
         }
         for name in files
     }

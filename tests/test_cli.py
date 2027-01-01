@@ -21,6 +21,17 @@ def test_affected_names_the_hook_the_regex_misses(tmp_path: Path) -> None:
     assert json.loads(result.stdout)["files"] == {"scripts/a.py": {"graph": ["a-tests"], "regex": []}}
 
 
+@pytest.mark.parametrize("arg", ["./scripts/a.py", "scripts//a.py"])
+def test_affected_normalizes_dot_slash_and_double_slash(tmp_path: Path, arg: str) -> None:
+    (tmp_path / "scripts").mkdir()
+    _ = (tmp_path / "scripts" / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "scripts" / "test_a.py").write_text("import a\n", encoding="utf-8")
+    _ = (tmp_path / ".pre-commit-config.yaml").write_text(CONFIG, encoding="utf-8")
+    result = CliRunner().invoke(app, ["affected", arg, "--root", str(tmp_path), "--json"])
+    assert result.exit_code == 0
+    assert json.loads(result.stdout)["files"] == {arg: {"graph": ["a-tests"], "regex": []}}
+
+
 def test_report_with_trailing_slash_in_folder(tmp_path: Path) -> None:
     (tmp_path / "tools").mkdir()
     _ = (tmp_path / "tools" / "a.py").write_text("X = 1\n", encoding="utf-8")
@@ -34,7 +45,9 @@ def test_report_with_trailing_slash_in_folder(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("command", [["report"], ["affected", "scripts/a.py"]])
 @pytest.mark.parametrize(
-    "config", [None, "", "- a list\n", "repos: [\n"], ids=["missing", "empty", "list", "not-yaml"]
+    "config",
+    [None, "", "- a list\n", "repos: [\n", "repos:\n", "repos:\n- hooks:\n"],
+    ids=["missing", "empty", "list", "not-yaml", "repos-null", "hooks-null"],
 )
 def test_an_unusable_config_is_a_message_and_exit_1(tmp_path: Path, command: list[str], config: str | None) -> None:
     if config is not None:
