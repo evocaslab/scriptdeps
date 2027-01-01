@@ -83,3 +83,7 @@ line is reviewed by a person. The working rules are in
 ## License
 
 `MIT OR Apache-2.0`, see [LICENSE](https://github.com/evocaslab/scriptdeps/blob/v0.1.5/LICENSE).
+
+## Needs
+
+What it takes to run and work on this repo: [docs/needs.md](https://github.com/evocaslab/scriptdeps/blob/v0.1.5/docs/needs.md), generated from `needs.yaml`.

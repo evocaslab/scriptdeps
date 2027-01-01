@@ -82,3 +82,7 @@ line is reviewed by a person. The working rules are in
 ## License
 
 `MIT OR Apache-2.0`, see [LICENSE](LICENSE).
+
+## Needs
+
+What it takes to run and work on this repo: [docs/needs.md](docs/needs.md), generated from `needs.yaml`.
