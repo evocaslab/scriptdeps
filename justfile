@@ -16,3 +16,9 @@ q-check:
 [group('quality')]
 q-ommascan:
     ommascan scan static . --rules "${OMMASCAN_RULES:?}" --preset public --format result
+
+# Check this repo with needs
+[group('quality')]
+[metadata('manual')]
+q-needs-check:
+    uvx --from evocaslab-needs==0.2.0 needs lint
