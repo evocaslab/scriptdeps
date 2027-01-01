@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- A missing, empty or invalid `.pre-commit-config.yaml` gives a message and exit code 1 instead of a traceback.
+
 ## 0.1.3
 
 - Count a script that a test names with an f-string path.

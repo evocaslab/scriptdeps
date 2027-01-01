@@ -10,7 +10,7 @@ from typing import Annotated, Final
 import typer
 
 from scriptdeps import __version__
-from scriptdeps.hooks import load, render_report
+from scriptdeps.hooks import ConfigError, HookResult, load, render_report
 
 SCHEMA_VERSION: Final[int] = 1
 AGENT_HELP: Final[str] = """scriptdeps: which test hooks a change to a repo's Python scripts affects. Report only.
@@ -19,7 +19,8 @@ AGENT_HELP: Final[str] = """scriptdeps: which test hooks a change to a repo's Py
   scriptdeps report --only-differences every test hook whose `files:` regex differs from what its tests reach
 
 Run it in the repo root, or pass --root DIR; --folder names the folder of the scripts (default: scripts).
---json prints one object with schema_version. Exit codes: 0 done, 2 wrong usage.
+--json prints one object with schema_version.
+Exit codes: 0 done, 1 no usable .pre-commit-config.yaml (see stderr), 2 wrong usage.
 Not seen: data files, shell scripts, paths built at run time. Do not skip a test on this answer alone.
 """
 
@@ -32,6 +33,14 @@ Json = Annotated[bool, typer.Option("--json", help="Print the result as one JSON
 
 def _emit(payload: dict[str, object]) -> None:
     _ = sys.stdout.write(json.dumps({"schema_version": SCHEMA_VERSION, **payload}) + "\n")
+
+
+def _load(root: Path, folder: str) -> list[HookResult]:
+    try:
+        return load(root.resolve(), folder)
+    except ConfigError as error:
+        _ = sys.stderr.write(f"scriptdeps: {error}\n")
+        raise typer.Exit(1) from error
 
 
 def _version(value: bool) -> None:
@@ -57,7 +66,7 @@ def report(
     as_json: Json = False,
 ) -> None:
     """Print each test hook's graph-affected files against its `files:` regex."""
-    results = load(root.resolve(), folder)
+    results = _load(root, folder)
     if not as_json:
         _ = sys.stdout.write(render_report(results, only_differences=only_differences))
         return
@@ -81,7 +90,7 @@ def affected(
     as_json: Json = False,
 ) -> None:
     """Print the test hooks a change selects: by the graph, and by the regexes."""
-    results = load(root.resolve(), folder)
+    results = _load(root, folder)
     answer = {
         name: {
             "graph": [r.hook for r in results if name in r.reached],

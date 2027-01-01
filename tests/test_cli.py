@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from scriptdeps.cli import app
@@ -29,3 +30,18 @@ def test_report_with_trailing_slash_in_folder(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["report", "--root", str(tmp_path), "--folder", "tools/"])
     assert result.exit_code == 0
     assert "1 test hooks, 0 differ" in result.stdout
+
+
+@pytest.mark.parametrize("command", [["report"], ["affected", "scripts/a.py"]])
+@pytest.mark.parametrize(
+    "config", [None, "", "- a list\n", "repos: [\n"], ids=["missing", "empty", "list", "not-yaml"]
+)
+def test_an_unusable_config_is_a_message_and_exit_1(tmp_path: Path, command: list[str], config: str | None) -> None:
+    if config is not None:
+        _ = (tmp_path / ".pre-commit-config.yaml").write_text(config, encoding="utf-8")
+    result = CliRunner().invoke(app, [*command, "--root", str(tmp_path), "--json"])
+    assert result.exit_code == 1
+    assert isinstance(result.exception, SystemExit)
+    assert result.stderr.startswith("scriptdeps: ")
+    assert ".pre-commit-config.yaml" in result.stderr
+    assert result.stdout == ""

@@ -42,7 +42,7 @@ scriptdeps affected scripts/lib/dates.py
 ```
 
 `--folder tools` reads another folder, `--root DIR` another repo, `--json` prints one object with `schema_version`.
-Exit codes: 0 done, 2 wrong usage.
+Exit codes: 0 done, 1 no usable `.pre-commit-config.yaml` (missing, empty or invalid; see stderr), 2 wrong usage.
 
 As a library:
 

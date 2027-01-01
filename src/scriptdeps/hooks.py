@@ -15,6 +15,10 @@ from scriptdeps.graph import Graph, build_graph
 CONFIG: Final = ".pre-commit-config.yaml"
 
 
+class ConfigError(Exception):
+    """The hook config is missing or cannot be used."""
+
+
 @dataclass
 class HookResult:
     """One test hook: what its tests reach against what its regex selects (Python files only)."""
@@ -80,5 +84,16 @@ def render_report(results: list[HookResult], *, only_differences: bool = False) 
 
 def load(root: Path, folder: str = "scripts") -> list[HookResult]:
     """Build the graph of root and compare it with its hook config."""
-    config = yaml.safe_load((root / CONFIG).read_text(encoding="utf-8"))
+    path = root / CONFIG
+    try:
+        config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        msg = f"no {CONFIG} in {root}"
+        raise ConfigError(msg) from error
+    except yaml.YAMLError as error:
+        msg = f"{path} is not valid YAML: {error}"
+        raise ConfigError(msg) from error
+    if not isinstance(config, dict):
+        msg = f"{path} is empty or not a mapping"
+        raise ConfigError(msg)
     return compare_hooks(build_graph(root, folder), config, folder)

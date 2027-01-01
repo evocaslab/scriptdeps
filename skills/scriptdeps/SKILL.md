@@ -11,4 +11,4 @@ It reads the code and only reports. `evocaslab-scriptdeps agent-help` prints the
 2. `evocaslab-scriptdeps report --only-differences`: widen a regex that shows "missed by regex".
 3. Data files, shell scripts and run-time paths are not seen: keep those patterns in the regex.
 
-Exit codes: 0 done, 2 wrong usage. `--json` prints an object with `schema_version`.
+Exit codes: 0 done, 1 no usable hook config, 2 wrong usage. `--json` prints an object with `schema_version`.

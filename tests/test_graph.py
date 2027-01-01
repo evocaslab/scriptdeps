@@ -162,3 +162,14 @@ def test_relative_import_stays_in_its_package(tmp_path: Path) -> None:
     assert graph.closure(["scripts/pkg/test_a.py"]) == {"scripts/pkg/test_a.py", "scripts/pkg/sibling.py"}
     assert graph.closure(["scripts/pkg/sub/test_b.py"]) == {"scripts/pkg/sub/test_b.py", "scripts/pkg/sibling.py"}
     assert graph.closure(["scripts/pkg/test_abs.py"]) == {"scripts/pkg/test_abs.py", "scripts/other/helper.py"}
+
+
+def test_an_unparsable_script_is_warned_about_and_has_no_edges(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "scripts").mkdir()
+    _ = (tmp_path / "scripts" / "a.py").write_text("X = 1\n", encoding="utf-8")
+    _ = (tmp_path / "scripts" / "x.py").write_text("import a\ndef broken(:\n", encoding="utf-8")
+    graph = build_graph(tmp_path)
+    assert graph.edges["scripts/x.py"] == set()
+    assert capsys.readouterr().err == "scriptdeps: cannot parse scripts/x.py\n"
