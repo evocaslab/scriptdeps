@@ -1,6 +1,6 @@
 [project]
 name = "evocaslab-scriptdeps"
-version = "0.1.2"
+version = "0.1.3"
 description = "Which test hooks a change to a repo's Python scripts affects, from their imports and loads."
 readme = "README.registry.md"
 license = "MIT OR Apache-2.0"

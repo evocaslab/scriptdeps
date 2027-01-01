@@ -186,7 +186,7 @@ class Resolver:
         found.update(self.loaded(nodes, paths, dirs))
         if Path(name).name.startswith("test_"):  # a test runs or reads its script: every path it names counts
             for node in nodes:
-                if isinstance(node, ast.BinOp | ast.Call | ast.Constant):
+                if isinstance(node, ast.BinOp | ast.Call | ast.Constant | ast.JoinedStr):
                     found.update(self.scripts(paths.value(node), dirs))
                 if isinstance(node, ast.Call):
                     found.update(self.globbed(node, paths))
