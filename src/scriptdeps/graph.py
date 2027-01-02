@@ -86,6 +86,8 @@ class Evaluator:
                 out = self.join([left, right])
             case ast.Call(func=func, args=args):
                 out = self.call(func, args)
+            case _:
+                pass
         return out
 
     def join(self, parts: list[ast.expr], glue: Callable[[str, str], str] | None = None) -> list[str]:
@@ -118,8 +120,8 @@ class Resolver:
 
     def __init__(self, root: Path, files: list[str]) -> None:
         """Index the files by module name."""
-        self.root = root
-        self.files = set(files)
+        self.root: Path = root
+        self.files: set[str] = set(files)
         self.stems: defaultdict[str, list[str]] = defaultdict(list)
         for name in files:
             path = Path(name)

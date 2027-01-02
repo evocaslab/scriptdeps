@@ -29,6 +29,7 @@ app = typer.Typer(add_completion=False, no_args_is_help=True, help="Test hooks a
 Root = Annotated[Path, typer.Option(help="The repository.")]
 Folder = Annotated[str, typer.Option(help="The folder of the scripts, relative to the repository.")]
 Json = Annotated[bool, typer.Option("--json", help="Print the result as one JSON object.")]
+_HERE: Final = Path()
 
 
 def _emit(payload: dict[str, object]) -> None:
@@ -60,7 +61,7 @@ def main(
 @app.command()
 def report(
     *,
-    root: Root = Path(),
+    root: Root = _HERE,
     folder: Folder = "scripts",
     only_differences: Annotated[bool, typer.Option("--only-differences", help="Leave out equal hooks.")] = False,
     as_json: Json = False,
@@ -85,7 +86,7 @@ def report(
 def affected(
     files: Annotated[list[str], typer.Argument(help="Changed files, repo-relative.")],
     *,
-    root: Root = Path(),
+    root: Root = _HERE,
     folder: Folder = "scripts",
     as_json: Json = False,
 ) -> None:

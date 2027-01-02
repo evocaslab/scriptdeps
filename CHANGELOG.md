@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Report a `ConfigError` (exit code 1) when a hook entry is not a mapping, or its `args`, `files` or `exclude` has the wrong type.
+- Check types with basedpyright in `all` mode.
+
 ## 0.1.5
 
 - Normalize paths passed to `affected` (such as `./scripts/a.py` or `scripts//a.py`) before matching graph and regex sets.
