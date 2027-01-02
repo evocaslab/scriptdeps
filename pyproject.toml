@@ -42,5 +42,6 @@ ignore = ["PLR0913", "PLR0917"]
 "tests/**" = ["S101", "PLR2004"]
 
 [tool.basedpyright]
-typeCheckingMode = "standard"
+typeCheckingMode = "all"
+failOnWarnings = true
 include = ["src", "tests"]
